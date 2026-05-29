@@ -2,11 +2,11 @@ package com.myseriousorganization.bigpipe.core.tag;
 
 import java.io.IOException;
 import java.io.StringWriter;
-import java.io.UnsupportedEncodingException;
+import java.nio.charset.StandardCharsets;
+import java.util.Base64;
 
 import javax.servlet.jsp.JspException;
 import javax.servlet.jsp.tagext.SimpleTagSupport;
-import javax.xml.bind.DatatypeConverter;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -49,16 +49,8 @@ public class PageletBodyTag extends SimpleTagSupport {
 	}
 
 	protected String getBase64String(String input) {
-		try {
-			byte[] inputBytes = input.getBytes("UTF-8");
-			String encodedString = DatatypeConverter.printBase64Binary(inputBytes);
-			return encodedString;
-		}
-		catch (UnsupportedEncodingException e) {
-			String message = "Could not transform String to UTF-8 bytes";
-			logger.error(e.getMessage());
-			throw new IllegalArgumentException(message);
-		}
+		byte[] inputBytes = input.getBytes(StandardCharsets.UTF_8);
+		return Base64.getEncoder().encodeToString(inputBytes);
 	}
 
 	@Override
