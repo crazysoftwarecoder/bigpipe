@@ -46,7 +46,7 @@ public class PageletTaskExecutor {
 		Preconditions.checkArgument(pageletTask!=null);
 
 		// Validate if this is a pagelet task.
-		if (isPageletTask(pageletTask)) {
+		if (isNotPageletTask(pageletTask)) {
 			throw new TaskExecutionException("passed in object is not a PageletTask. "
 					+ "Please annotate your pagelet task class with @" + PageletTask.class.getCanonicalName());
 		}
@@ -75,7 +75,7 @@ public class PageletTaskExecutor {
 		});
 	}
 	
-	private boolean isPageletTask(Object obj) {
+	private boolean isNotPageletTask(Object obj) {
 		return (obj.getClass().getAnnotation(PageletTask.class)==null);
 	}
 

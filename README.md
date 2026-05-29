@@ -1,4 +1,4 @@
-[![Build Status](https://travis-ci.org/crazysoftwarecoder/bigpipe.svg?branch=master)](https://travis-ci.org/crazysoftwarecoder/bigpipe)
+[![build](https://github.com/crazysoftwarecoder/bigpipe/actions/workflows/build.yml/badge.svg)](https://github.com/crazysoftwarecoder/bigpipe/actions/workflows/build.yml)
 
 ## A BigPipe implementation for Java
  
@@ -73,7 +73,7 @@ public ClassA {
 }
 ```
 
-###Step 2
+### Step 2
 
 Define the return ViewObject for each @PageletTaskMethod
 
@@ -90,12 +90,12 @@ class LeftNavBarDataVO implements ViewObject { // ViewObject is just a marker in
   }
   
   public void setCategoryName(String categoryName) {
-  
+    this.categoryName = categoryName;
   }
 }
 ```
 
-###Step 3
+### Step 3
 
 In your JSP
 
@@ -123,7 +123,7 @@ In your JSP
 </html>
 ```
 
-###Step 4
+### Step 4
 
 Then finally in your web.xml
 ```xml
@@ -146,11 +146,11 @@ Then finally in your web.xml
 	</servlet-mapping>
 ```
 
-###Step 5
+### Step 5
 You are all set! Go to **http://localhost:8080/app-context/url-that-you-want-serve/** and see the results.
 
 ## Example
 For an example, look [here](https://github.com/crazysoftwarecoder/bigpipe/tree/master/bigpipe-java-web-example)
 
-###License
-[MIT](https://github.com/strongloop/express/blob/master/LICENSE)
+## License
+[MIT](LICENSE)
