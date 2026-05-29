@@ -42,8 +42,4 @@ public class BigPipeStartTag extends SimpleTagSupport {
 		out.println(SETTER_JS_FUNCTION);
 	}
 
-	public static void main(String[] args) {
-		new BigPipeStartTag();
-	}
-
 }
